@@ -1,0 +1,7 @@
+interface:
+  display_name: "Studio X4｜建築與物件建模"
+  short_description: "從 CAD、照片與原模型製作可編修的建築、室內、家具與配置方案"
+  default_prompt: "用 $studiox4-team-editable-model 把核定的 DWG 與模型對位，保留原造型，檢查樓板開口後另存可編輯 SKP。"
+
+policy:
+  allow_implicit_invocation: true

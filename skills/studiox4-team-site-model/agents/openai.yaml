@@ -1,0 +1,7 @@
+interface:
+  display_name: "Studio X4｜基地與地形底圖"
+  short_description: "整合圈選範圍、地形與城市圖資，交付同基準的基地模型與 CAD 底圖"
+  default_prompt: "用 $studiox4-team-site-model 依圈選範圍整理有高程的基地模和連續 CAD 底圖，核對座標與可編輯性。"
+
+policy:
+  allow_implicit_invocation: true

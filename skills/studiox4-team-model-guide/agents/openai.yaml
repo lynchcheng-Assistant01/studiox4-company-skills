@@ -1,0 +1,7 @@
+interface:
+  display_name: "Studio X4｜模型導覽與互動手冊"
+  short_description: "把核定幾何轉成可操作的模型導覽、構件拆解、設計比較與查圖手冊"
+  default_prompt: "用 $studiox4-team-model-guide 用這版模型製作可在手機上查圖的組裝導覽，先在本機驗證主要操作。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Studio X4｜施工圖與工廠圖冊"
+  short_description: "依工種編排平立剖、施工詳圖與合併料表，驗證圖面和同版交付"
+  default_prompt: "用 $studiox4-team-drawing-set 以工廠和現場的角度檢查本版施工詳圖，讓工班能定位、量測和判斷組裝順序。"
+
+policy:
+  allow_implicit_invocation: true

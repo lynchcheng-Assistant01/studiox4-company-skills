@@ -1,0 +1,4 @@
+interface:
+  display_name: "Studio X4｜現場測繪建模"
+  short_description: "從丈量圖、照片與影片複核尺寸，建立可編修的 SketchUp 現況實體模型"
+  default_prompt: "請用 $studiox4-team-survey-to-sketchup 核對這個案子的測量圖與現場影像，建立可編修的 SketchUp 現況模型，並列出待複測處。"
