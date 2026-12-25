@@ -84,7 +84,8 @@ def upright(points, mat):
     height = (max(p[2] for p in points) - min(p[2] for p in points)) * 25.4
     if spans[1] >= min(spans[0], height):
         return None
-    return dict(normal_xy=[round(nx, 7), round(ny, 7)], width_mm=round(spans[0], 3),
+    limits=[round(fn(projections)*25.4,3) for fn in (min,max)]
+    return dict(normal_xy=[round(nx, 7), round(ny, 7)], normal_limits_mm=limits, width_mm=round(spans[0], 3),
                 height_mm=round(height, 3), depth_mm=round(spans[1], 3))
 
 
@@ -108,8 +109,15 @@ def adjacent(rows, radius=200.0, offset=2.0, angle=1.0):
                 continue
             norm = math.hypot(nx + ux, ny + uy)
             ax, ay = (nx + ux) / norm, (ny + uy) / norm
-            if abs(ax * dx + ay * dy) > offset:
-                continue
+            separation=abs(ax*dx+ay*dy)
+            basis="center"
+            if separation>offset:
+                # Unequal projections can be flush at one surface. Flag as a candidate only.
+                u=p["upright"].get("normal_limits_mm")
+                v=q["upright"].get("normal_limits_mm")
+                if not u or not v or (nx,ny)!=(ux,uy):continue
+                if min(abs(m-n) for m,n in zip(u,v))>offset:continue
+                basis="surface_candidate"
             h, v = abs(ay * dx - ax * dy), abs(dz)
             distance = max(h, v)
             if min(h, v) > offset or distance > radius:
@@ -117,6 +125,7 @@ def adjacent(rows, radius=200.0, offset=2.0, angle=1.0):
             extent = "width_mm" if h > v else "height_mm"
             gap = distance - (p["upright"][extent] + q["upright"][extent]) / 2
             pairs.append(dict(paths=[b["path"], a["path"]], pitch_mm=round(distance, 2),
+                              depth_basis=basis,normal_offset_mm=round(separation,3),
                               direction="近同心" if distance <= offset else ("橫" if h > v else "直"),
                               projected_gap_mm=None if distance <= offset else round(gap, 2)))
     return pairs
@@ -407,6 +416,7 @@ class PanelReader(API):
                     floor_z_mm=self.floor, candidates=dict(Counter(r["kind"] for r in pool)),
                     flagged=sum(bool(r["warnings"]) for r in pool),
                     scene_summary={k: scene_counts(eligible, k) for k in self.scenes},
+                    scene_alignment={k:adjacent([r for r in eligible if r["panels"][0]["scene_mask"][k] is True]) for k in self.scenes},
                     aligned_candidates=adjacent(pool), records=rows, manual_review=hints)
 
 

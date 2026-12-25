@@ -97,6 +97,8 @@ def inspect(path, cfg):
                 rect = link.get("from")
                 if not rect or rect.is_empty or not p.rect.intersects(rect):
                     bad.append([pos, "link outside page"])
+                elif (rect & p.rect).width*(rect & p.rect).height<rect.width*rect.height*.99:
+                    bad.append([pos, "link clipped by page", list(rect)])
                 if link["kind"] in (pdf.LINK_URI, pdf.LINK_LAUNCH, pdf.LINK_GOTOR):
                     ext += 1
                     continue
@@ -107,6 +109,9 @@ def inspect(path, cfg):
                     dests.append(number)
                     if rect and not rect.is_empty:
                         boxes.setdefault(tuple(round(x,2) for x in rect),[]).append(number)
+            for area,targets in boxes.items():
+                if len(set(targets))>1:
+                    bad.append([pos, "same link region, different destinations", area, sorted(set(targets))])
             if ext:
                 notes.append([pos, "external links not followed", ext])
             if cfg.index and pos != cfg.index and cfg.index not in dests:

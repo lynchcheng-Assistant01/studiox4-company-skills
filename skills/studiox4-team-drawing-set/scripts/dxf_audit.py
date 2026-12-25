@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Inspect DXF model space by layer, without joining contours or changing toolpaths."""
 import argparse
+import math
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
@@ -41,6 +42,16 @@ def audit(path, layers, unit, digits, closed):
         counts = Counter()
         def segment(e, handle, with_ends):
             kind = e.dxftype()
+            if kind in ("ARC","CIRCLE"):
+                radius=e.dxf.radius
+                if not math.isfinite(radius) or radius<=0:
+                    issues.append(["invalid radius",layer,handle])
+                    return
+                if round(radius,digits)==0:
+                    issues.append(["radius below coordinate resolution",layer,handle])
+                if kind=="ARC" and e.dxf.start_angle==e.dxf.end_angle:
+                    issues.append(["ambiguous zero angle span",layer,handle])
+                    return
             if kind == "CIRCLE":
                 center = e.ocs().to_wcs(e.dxf.center)
                 k = (kind, key(center), round(e.dxf.radius,digits),key(e.dxf.extrusion))

@@ -5,6 +5,8 @@ description: Use when creating or visually revising a layout (排版／版面設
 
 # Layout aesthetics
 
+**設計成果另有方法可用。** 空間取景、渲染、比圖或設計簡報，接著讀[攝影渲染與提案](../studiox4-team-editable-model/references/visual-presentation.md)。講圖、文案和旁白讀[設計敘事與旁白稿](../studiox4-team-model-guide/references/design-narrative.md)。改片、剪輯或審片讀[影片剪輯與審片](../studiox4-team-model-guide/references/video-editing.md)。只做一般排版就用下方指南。請沿用這次已讀回的同一版，附頁中的工具以該頁所屬技能目錄為準。
+
 先看當次設計需求和隨附指南。未指定方向時依讀者、任務和媒介選一個方向。
 
 1. 先讀隨附的[美學指南](references/aesthetics.md)的選型說明及本次適用方向，再定構圖、字級、圖文比例、留白和色彩。保留[指南授權](references/LICENSE.md)。

@@ -13,6 +13,9 @@ import zipfile
 SENSITIVE = {".skp",".skb",".dwg",".layout",".bak",".pem",".key",".env",".p12",".pfx",".log",".map"}
 
 
+CREATIVE_SOURCES = {".blend",".blend1",".psd",".psb",".indd",".prproj",".aep",".fcpxml",".tmp",".orig"}
+
+
 def digest(path):
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -27,6 +30,8 @@ def risks(name):
         yield "hidden or local"
     if name.startswith(("/","\\")) or re.match(r"^[A-Za-z]:", name) or ".." in parts:
         yield "absolute or traversing path"
+    if Path(name).suffix.lower() in CREATIVE_SOURCES:
+        yield "review editable source or temporary file"
     if Path(name).suffix.lower() in SENSITIVE or Path(name).name.casefold() in {"credentials.json", "id_rsa", "thumbs.db"}:
         yield "review original / sensitive file"
 
@@ -67,6 +72,8 @@ def inspect(root):
                     if item.is_dir():
                         continue
                     rows.append(item.filename)
+                    if not item.file_size:
+                        notes.append([key,item.filename,"empty archived file"])
                     if stat.S_ISLNK(item.external_attr >> 16) or item.flag_bits & 1 or Path(item.filename).suffix.lower() in {".zip",".7z",".rar",".gz"}:
                         notes.append([key,item.filename,"linked, encrypted or nested, review separately"])
                 if not rows:

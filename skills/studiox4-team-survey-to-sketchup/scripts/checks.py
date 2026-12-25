@@ -310,10 +310,29 @@ def verify(data, checks, spec=None, build=None):
     tests=[]
     for c in checks:
         if "scene" in c:
-            target=sorted(set(c["codes"]))
-            actual=sorted({parts[i]["code"] for i in scenes[c['scene']]["ids"]})
-            ok=actual==target
-            tests.append(dict(name=c["scene"],codes=actual,expected=target,ok=ok))
+            require("codes" in c or "ids" in c, "Specify scene codes, members, or both")
+            ids=scenes[c["scene"]]["ids"]
+            require(isinstance(ids,list) and all(text(i) for i in ids), "Invalid scene member list")
+            actual=sorted({parts[i]["code"] for i in ids if i in parts})
+            missing_keys=sorted(set(ids)-set(parts))
+            duplicate=sorted(i for i,k in Counter(ids).items() if k>1)
+            ok=not missing_keys and not duplicate
+            result=dict(name=c["scene"],codes=actual,unknown_ids=missing_keys,duplicate_ids=duplicate)
+            for field in ("codes","ids"):
+                if field not in c:continue
+                seq=c[field]
+                require(isinstance(seq,list) and all(text(i) for i in seq), "Invalid scene expectation")
+                if field=="codes":
+                    result["expected"]=sorted(set(seq))
+                    ok=ok and actual==result["expected"]
+                else:
+                    require(len(seq)==len(set(seq)), "Repeated expected IDs")
+                    gone=sorted(set(seq)-set(ids))
+                    extra=sorted(set(ids)-set(seq))
+                    result.update(missing_ids=gone,extra_ids=extra)
+                    ok=ok and not gone and not extra
+            result["ok"]=ok
+            tests.append(result)
         else:
             endpoints=(c["from"],c["to"])
             refs=[v for v in endpoints if isinstance(v,dict)]

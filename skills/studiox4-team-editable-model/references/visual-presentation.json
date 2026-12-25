@@ -1,0 +1,8 @@
+{
+  "entry": "studiox4-team-editable-model",
+  "interface": {
+    "default_prompt": "用 $studiox4-team-editable-model 的攝影渲染與提案 沿用現行模型，補一張能辨認動線的大景和一張構造近景，配平面做提案。",
+    "display_name": "Studio X4｜攝影渲染與提案",
+    "short_description": "從模型、平面和參考影像選鏡、渲染、比圖，編成可獨立閱讀的空間提案"
+  }
+}
