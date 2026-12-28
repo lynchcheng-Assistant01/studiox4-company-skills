@@ -9,7 +9,7 @@
     "skills/studiox4-team-detail-design/scripts/sweep_boxes.py": "393beb5cff8f4c34554c96606356f7c65270d986070edecd02cc7592ded29cf4",
     "skills/studiox4-team-drawing-set/SKILL.md": "71e046087a5a485bcb94a1b6f3766228d0cbb688ac12253447d9ac4ae9d82dab",
     "skills/studiox4-team-drawing-set/agents/openai.yaml": "d9c4b4036eafc0c8c98d9c0b2d71a9e95f41d2efca1b1cedf4052b85fc7abb81",
-    "skills/studiox4-team-drawing-set/references/interior.md": "6a13fd40cd18cc8712b7d820562724ba856b0755e71b72c4c87e60081633489d",
+    "skills/studiox4-team-drawing-set/references/interior.md": "82afac8ccdaeffd837e9232517cac3e2d09a41dc9ca7bc9286f3e8df6ee777fb",
     "skills/studiox4-team-drawing-set/references/qa.md": "c610234f1875e8aace7fbfcd5d7273c9c5b7d2604273e0d262a0d1b00441f997",
     "skills/studiox4-team-drawing-set/references/shop.md": "c804bf027c09104e7999817b476ec4073baf54681b1cc848d212abaee2b6c2f1",
     "skills/studiox4-team-drawing-set/scripts/audit_book.py": "4b3bfe3db4f0056ae32f4f353564bd0cc990b6496573cc79a2b0fc09c200ed3e",
@@ -76,6 +76,6 @@
   },
   "repository": "lynchcheng-Assistant01/studiox4-company-skills",
   "schema": 1,
-  "serial": 6,
-  "version": "1.0.5"
+  "serial": 7,
+  "version": "1.0.6"
 }
