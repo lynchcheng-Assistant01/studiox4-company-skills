@@ -8,7 +8,7 @@
 2. 執行下列指令。使用目前帳號，不需要管理員。Mac 只執行 Mac 那行，Windows 64 位元只執行 Windows 那行。
 
 ```sh
-git clone --depth 1 --branch main https://github.com/lynchcheng-Assistant01/studiox4-company-skills.git
+git -c core.autocrlf=false clone --depth 1 --branch main https://github.com/lynchcheng-Assistant01/studiox4-company-skills.git
 cd studiox4-company-skills
 git rev-parse HEAD
 # Mac
@@ -40,4 +40,4 @@ git rev-parse HEAD
 | [基地](skills/studiox4-team-site-model/SKILL.md) | 校回基地座標，保留等高線及街廓輪廓。 |
 | [排版](skills/studiox4-team-layout-aesthetics/SKILL.md) | 讓合夥人翻一份簡報就能看懂使用動線。 |
 
-限獲授權的工作室成員使用。版面指南保留原 MIT 授權，見 [授權文件](skills/studiox4-team-layout-aesthetics/references/LICENSE.md)。
+Studio X4 保留工作方法與工具的權利。版面指南保留原 MIT 授權，見 [授權文件](skills/studiox4-team-layout-aesthetics/references/LICENSE.md)。
