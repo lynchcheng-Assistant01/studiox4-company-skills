@@ -1,15 +1,31 @@
-# Studio X4 Skills Pack
+# StudioX4 Skills Pack
 
-下載最新 ZIP，先完整解壓縮。初次安裝與日後更新使用同一個步驟。
+在可操作本機檔案的 Codex 中說「請從 GitHub 的 lynchcheng-Assistant01/studiox4-company-skills 安裝或更新 StudioX4 Skills Pack，並驗證版本」。
 
-- Mac 雙擊 Install-Mac.command，請將 StudioX4-Mac 留在同一資料夾。
-- Windows 64 位元雙擊 Install-Windows.exe。若在 ARM 電腦使用，需支援 x64 模擬。
-- 看到 installed 後按 Enter，重新啟動電腦版 Codex，開新對話。若系統擋下，請先向管理者核實來源，不要關閉安全防護。
+## AI 安裝與更新
+
+1. 只用官方來源 https://github.com/lynchcheng-Assistant01/studiox4-company-skills 的 main。每次都在新的暫存目錄取得最新版，記下提交。沒有權限時請停止，勿改用同名庫。
+2. 執行下列指令。使用目前帳號，不需要管理員。Mac 只執行 Mac 那行，Windows 64 位元只執行 Windows 那行。
+
+```sh
+git clone --depth 1 --branch main https://github.com/lynchcheng-Assistant01/studiox4-company-skills.git
+cd studiox4-company-skills
+git rev-parse HEAD
+# Mac
+./StudioX4-Mac --non-interactive
+# Windows PowerShell
+.\Install-Windows.exe --non-interactive
+```
+
+3. 沒有 Git 時，可透過 GitHub API 讀 main 的提交，按同一提交取得 manifest.json、manifest.sig、對應平台執行檔和清單列出的 skills 檔案，保持相對路徑與原始位元組。不要關閉系統防護。Windows ARM 需要 x64 模擬。若平台限制或無法寫入本機，說明限制，不回報已安裝。
+4. 退出碼須為 0。以使用者家目錄為基準，確認 .agents/studiox4-version.json 與 manifest.json 一致，逐檔核對 .agents 下的 SHA-256。回報版本、入口數、提交。請使用者重新開啟 Codex 並開新對話試用。
 
 > $studiox4-team-drawing-set 請讀取施工圖技能，確認能找到空間圖系，先不要改檔。
 
-安裝器只在目前帳號下更新本包的 studiox4-team 技能，原版本備份在使用者資料夾的 .agents/studiox4-backup-*。不需 Git、裝置登記或背景連線。版號可查 .agents/studiox4-version.json。使用 SketchUp 及個別腳本需另備相關軟體。更新時請重新下載 ZIP。
+只更新目前使用者 .agents/skills 中本包的 studiox4-team 技能。舊版備份在 .agents/studiox4-backup-*。沒有背景連線。下次對 AI 說同一句即可更新。SketchUp 及個別腳本另需相應軟體。
+ 
 ## 這一版可以怎麼用
+
 
 | 工作 | 直接交辦 |
 | --- | --- |
