@@ -7,14 +7,16 @@
     "skills/studiox4-team-detail-design/references/sheet-metal.md": "9ca30bfd6d503a7aab1da23eb6c8be1ed76944d84423d01b8cd494f383d5980f",
     "skills/studiox4-team-detail-design/scripts/hinge.py": "e5ce67f25d3f66d72789a99dd6e8728a86ee267b1784d6c0f457c6738863eac7",
     "skills/studiox4-team-detail-design/scripts/sweep_boxes.py": "393beb5cff8f4c34554c96606356f7c65270d986070edecd02cc7592ded29cf4",
-    "skills/studiox4-team-drawing-set/SKILL.md": "71e046087a5a485bcb94a1b6f3766228d0cbb688ac12253447d9ac4ae9d82dab",
+    "skills/studiox4-team-drawing-set/SKILL.md": "7313cc44f666ecfc05aa139d6ba3011a32777d89d7d35844c99ce365ff2f572b",
     "skills/studiox4-team-drawing-set/agents/openai.yaml": "d9c4b4036eafc0c8c98d9c0b2d71a9e95f41d2efca1b1cedf4052b85fc7abb81",
+    "skills/studiox4-team-drawing-set/references/handoff.md": "ab170fb7f8fa2ee76830ec8d65cd9f19f70c5769fb79f5c90450decec09b08c0",
     "skills/studiox4-team-drawing-set/references/interior.md": "82afac8ccdaeffd837e9232517cac3e2d09a41dc9ca7bc9286f3e8df6ee777fb",
     "skills/studiox4-team-drawing-set/references/qa.md": "c610234f1875e8aace7fbfcd5d7273c9c5b7d2604273e0d262a0d1b00441f997",
     "skills/studiox4-team-drawing-set/references/shop.md": "c804bf027c09104e7999817b476ec4073baf54681b1cc848d212abaee2b6c2f1",
     "skills/studiox4-team-drawing-set/scripts/audit_book.py": "4b3bfe3db4f0056ae32f4f353564bd0cc990b6496573cc79a2b0fc09c200ed3e",
     "skills/studiox4-team-drawing-set/scripts/compare_layout.py": "03d7440e6325b99db0b988877aefc11f5dbc0d89e96288d9eb5d65da439ac7e8",
     "skills/studiox4-team-drawing-set/scripts/dxf_audit.py": "9209e1209a264dd38a2454766cbd5657748ab67c967647aeeefb7ea2b3620a44",
+    "skills/studiox4-team-drawing-set/scripts/handoff_check.py": "fdb1a9cb0ab890788af069034de69810d674915c08a0124a4bb08a00c92b79b2",
     "skills/studiox4-team-drawing-set/scripts/hinge_marks.py": "e7a6bf3aa8d4a2fc5759ff831a41796a56da9c30a1920d14b2121313ebe0495d",
     "skills/studiox4-team-drawing-set/scripts/sheet_links.py": "c081983b645fb214b33e32d62c8d41c0b18f4745d2024bbabc3fa01e563c3da7",
     "skills/studiox4-team-editable-model/SKILL.md": "3ac34fea3e8d6ab4d80583a8494aa36f16ca91cafc37d3752d75d3f1f3473e70",
@@ -76,6 +78,6 @@
   },
   "repository": "lynchcheng-Assistant01/studiox4-company-skills",
   "schema": 1,
-  "serial": 7,
-  "version": "1.0.6"
+  "serial": 8,
+  "version": "1.0.7"
 }

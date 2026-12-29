@@ -1,6 +1,6 @@
 ---
 name: studiox4-team-drawing-set
-description: "製作、重排或校核室內與建築施工圖、拆除交底、平立剖、節點、工廠圖及料表。含 CAD、LayOut、PDF 與查圖索引，例如「開門方向畫反了」「施工圖逐頁放在同一個 DXF」。Drawing sets, shop drawings and issue checks. 純建模、一般文件另分流。"
+description: "製作、重排或校核室內與建築施工圖、拆除交底、平立剖、節點、工廠圖及料表。接手同事的 SketchUp／SU 檔，整理圖層、校正燈具插座，交付可編輯 SKP 與完整施工圖 PDF。含 CAD、LayOut、PDF 與查圖索引，例如「開門方向畫反了」「施工圖逐頁放在同一個 DXF」。Drawing sets, shop drawings and issue checks. 純建模、一般文件另分流。"
 ---
 
 # 施工圖與工廠圖冊
@@ -8,6 +8,8 @@ description: "製作、重排或校核室內與建築施工圖、拆除交底、
 依現有圖檔和工具進行查核。缺少桌面軟體時，標出未檢查的原生視口與檔案。
 
 **讓第一次拿到圖的人能找到實物、量出位置、看懂做法，知道哪裡要停。** 保留指定成果與必要圖目。合頁能減少翻找就合併，讀者得猜尺寸、方向或做法就拆開。
+
+**「接手這份 SU 做成施工圖」** 先按[接手與驗收](references/handoff.md)獨立查原檔、議定計畫，串接建模與細部校核，從同一修訂交回模型和圖冊。原生清單及 LayOut 配套可用[接手檢查](scripts/handoff_check.py)。
 
 ## 依接手者選圖
 
